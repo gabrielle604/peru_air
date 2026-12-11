@@ -3115,6 +3115,18 @@ vcov_cl <- sandwich::vcovCL(int_model, cluster = int_data$cluster_id)
 lmtest::coeftest(int_model, vcov = vcov_cl) |> round(3)
 ```
 
+```{r}
+# Simple slopes by SES, cluster-robust
+library(marginaleffects)
+avg_slopes(int_model, variables = "log_dist_road",
+           by = "ses_level", vcov = ~cluster_id)
+
+# Joint test that all four interaction terms are zero
+int_terms <- grep("log_dist_road:", names(coef(int_model)), value = TRUE)
+car::linearHypothesis(int_model, int_terms, vcov = vcov_cl)
+```
+
+
 ## figure for interaction
 ```{r}
 
